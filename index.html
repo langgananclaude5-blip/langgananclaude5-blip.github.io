@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dzulkifli Rayyan – Electrical Engineer</title>
+<meta name="claude:search" content="A personal portfolio website for an electrical engineer, showing work experience, contractor project experience at power plants and a smelter, academic projects, education and skills. Clean white enterprise style with one blue accent, square corners and a line-art single line diagram in the hero. Also called a resume site or CV website.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fff,#161616);--s1:light-dark(#f4f4f4,#262626);--line:light-dark(#e0e0e0,#393939);
+--ink:light-dark(#161616,#f4f4f4);--mut:light-dark(#525252,#c6c6c6);--sub:light-dark(#6f6f6f,#a8a8a8);
+--blue:light-dark(#0f62fe,#4589ff);--foot:#161616}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 "IBM Plex Sans","Helvetica Neue",Arial,sans-serif;letter-spacing:.16px;overflow-x:clip}
+a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
+a:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.w{max-width:1240px;margin:0 auto;padding:0 24px}
+h1,h2{font-weight:300;margin:0}
+h1{font-size:clamp(36px,6vw,60px);line-height:1.1;letter-spacing:-.4px}
+h2{font-size:clamp(30px,4vw,42px);line-height:1.2;margin-bottom:32px}
+h3{font-size:20px;font-weight:400;line-height:1.4;margin:0}
+ul{margin:12px 0 0;padding-left:20px}li{margin:6px 0;color:var(--mut)}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .w{display:flex;align-items:center;gap:24px;height:48px;font-size:14px}
+nav b{font-weight:600;margin-right:auto;white-space:nowrap}
+nav .lk{display:flex;gap:20px;overflow-x:auto}
+nav .lk a{color:var(--ink);white-space:nowrap;line-height:48px}
+@media(max-width:700px){nav .lk{display:none}}
+.hero{border-bottom:1px solid var(--line)}
+.hero .w{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:48px;align-items:center;padding-top:72px;padding-bottom:72px}
+@media(max-width:860px){.hero .w{grid-template-columns:minmax(0,1fr);padding-top:48px;gap:32px}}
+.role{font-size:20px;color:var(--mut);margin:16px 0 20px}
+.lead{font-size:18px;max-width:60ch;margin:0 0 28px}
+.btns{display:flex;flex-wrap:wrap;gap:1px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:12px 16px;font-size:14px;background:var(--blue);color:#fff}
+.btn.sec{background:var(--ink);color:var(--bg)}
+.btn:hover{text-decoration:none;filter:brightness(1.1)}
+.sld{width:100%;height:auto;display:block}
+.sld .l{stroke:var(--ink);stroke-width:1.5;fill:none}
+.sld .b{stroke:var(--blue);stroke-width:4}
+.sld .a{stroke:var(--blue);stroke-width:1.5;fill:none}
+.sld text{fill:var(--sub);font:400 11px "IBM Plex Sans",sans-serif;letter-spacing:.32px}
+.figs{background:var(--s1);border-bottom:1px solid var(--line)}
+.figs .w{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.figs div div{padding:28px 24px 28px 0}
+.figs strong{display:block;font-size:clamp(32px,4vw,44px);font-weight:300;color:var(--blue);line-height:1.1}
+.figs span{font-size:14px;color:var(--mut)}
+@media(max-width:760px){.figs .w{grid-template-columns:repeat(2,minmax(0,1fr))}}
+section{padding:80px 0;border-bottom:1px solid var(--line)}
+section.alt{background:var(--s1)}
+.job{display:grid;grid-template-columns:220px minmax(0,1fr);gap:24px;padding:28px 0;border-top:1px solid var(--line)}
+.job:first-of-type{border-top:0;padding-top:0}
+.when{font-size:14px;color:var(--sub)}
+.org{font-size:14px;color:var(--mut);margin-top:4px}
+@media(max-width:700px){.job{grid-template-columns:minmax(0,1fr);gap:8px}}
+.co{font-size:24px;font-weight:300;margin:0 0 8px}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.cards article{background:var(--bg);padding:28px 24px}
+section.alt .cards article{background:var(--bg)}
+.cards .meta{font-size:14px;color:var(--sub);margin:6px 0 0}
+@media(max-width:960px){.cards{grid-template-columns:minmax(0,1fr)}}
+.sk{display:grid;grid-template-columns:220px minmax(0,1fr);gap:24px;padding:20px 0;border-top:1px solid var(--line)}
+.sk:first-of-type{border-top:0}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tags span{font-size:14px;padding:6px 12px;background:var(--s1);border:1px solid var(--line)}
+@media(max-width:700px){.sk{grid-template-columns:minmax(0,1fr);gap:10px}}
+.edu{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;margin-bottom:32px}
+.cta{background:var(--blue);color:#fff;padding:64px 0}
+.cta h2{color:#fff;margin-bottom:16px}
+.cta p{margin:4px 0;font-size:18px}
+.cta a{color:#fff;text-decoration:underline}
+footer{background:var(--foot);color:#c6c6c6;font-size:14px;padding:32px 0}
+footer .w{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+</style>
+</head>
+<body>
+<nav><div class="w"><b>Dzulkifli Rayyan</b><div class="lk"><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#education">Education</a><a href="#skills">Skills</a><a href="#contact">Contact</a></div></div></nav>
+
+<header class="hero"><div class="w">
+<div>
+<h1>Dzulkifli Rayyan Rachman Fisabilillah</h1>
+<p class="role">Electrical Engineer · Surabaya, Indonesia</p>
+<p class="lead">Electrical Engineer with project experience in power plant, smelter, and industrial facilities. Involved in crane erection and maintenance, LV panel testing and commissioning, and building electrical design, with work carried out in line with IEC and SNI standards and site HSE requirements.</p>
+<div class="btns"><a class="btn" href="#contact">Get in touch</a><a class="btn sec" href="#projects">View projects</a></div>
+</div>
+<svg class="sld" viewBox="0 0 460 380" role="img" aria-label="Line drawing of a generic single line diagram: incoming supply, transformer, main busbar and four outgoing feeders">
+<line class="l" x1="230" y1="10" x2="230" y2="48"/>
+<text x="242" y="26">Incoming</text>
+<circle class="l" cx="230" cy="70" r="22"/><circle class="l" cx="230" cy="102" r="22"/>
+<text x="262" y="90">Transformer</text>
+<line class="l" x1="230" y1="124" x2="230" y2="150"/>
+<rect class="l" x="218" y="150" width="24" height="30"/><line class="l" x1="218" y1="180" x2="242" y2="150"/>
+<text x="252" y="170">Main CB</text>
+<line class="l" x1="230" y1="180" x2="230" y2="206"/>
+<line class="b" x1="40" y1="206" x2="420" y2="206"/>
+<text x="40" y="196">LV main busbar</text>
+<line class="l" x1="80" y1="206" x2="80" y2="236"/><rect class="l" x="70" y="236" width="20" height="26"/><line class="l" x1="70" y1="262" x2="90" y2="236"/><line class="l" x1="80" y1="262" x2="80" y2="300"/><line class="l" x1="180" y1="206" x2="180" y2="236"/><rect class="l" x="170" y="236" width="20" height="26"/><line class="l" x1="170" y1="262" x2="190" y2="236"/><line class="l" x1="180" y1="262" x2="180" y2="300"/><line class="l" x1="280" y1="206" x2="280" y2="236"/><rect class="l" x="270" y="236" width="20" height="26"/><line class="l" x1="270" y1="262" x2="290" y2="236"/><line class="l" x1="280" y1="262" x2="280" y2="300"/><line class="l" x1="380" y1="206" x2="380" y2="236"/><rect class="l" x="370" y="236" width="20" height="26"/><line class="l" x1="370" y1="262" x2="390" y2="236"/><line class="l" x1="380" y1="262" x2="380" y2="300"/>
+<circle class="a" cx="80" cy="322" r="20"/><text x="74" y="326" style="fill:var(--blue)">M</text>
+<rect class="a" x="160" y="300" width="40" height="40"/><text x="166" y="324">SDP</text>
+<path class="a" d="M268 300h24l-12 20zM280 320v20"/><text x="268" y="358">Lighting</text>
+<path class="a" d="M368 300h24v40h-24zM368 340l24-40"/><text x="360" y="358">Panel</text>
+<text x="40" y="374">Generic single line diagram, for illustration</text>
+</svg>
+</div></header>
+
+<div class="figs"><div class="w">
+<div><strong>2×1000 MW</strong><span>Power plant, LFO tank electrical scope</span></div>
+<div><strong>10</strong><span>Cranes erected at a smelter site</span></div>
+<div><strong>7</strong><span>Electric hoists serviced and tested</span></div>
+<div><strong>IEC · SNI</strong><span>Standards applied on site</span></div>
+</div></div>
+
+<section id="experience"><div class="w">
+<h2>Work experience</h2>
+<p class="co">PT Lintech Duta Pratama</p>
+<p class="when" style="margin:0 0 24px">Surabaya, Jawa Timur, Indonesia · Sep 2024 – Present</p>
+<div id="jobs"></div>
+<p class="co" style="margin-top:48px">PT. Japfa Company</p>
+<p class="when" style="margin:0 0 24px">Malang, Jawa Timur, Indonesia · Oct 2022 – Feb 2023</p>
+<div id="intern"></div>
+</div></section>
+
+<section id="projects" class="alt"><div class="w">
+<h2>Project experiences – as Contractor (PT Lintech Duta Pratama)</h2>
+<div class="cards" id="proj"></div>
+</div></section>
+
+<section id="education"><div class="w">
+<h2>Education</h2>
+<div class="edu"><div><h3>Institut Teknologi Sepuluh Nopember</h3><p class="org">Undergraduate in Electrical Automation Engineering · GPA 3.15 / 4.00</p><p class="org">Surabaya, Jawa Timur, Indonesia</p></div><p class="when">Jun 2019 – Oct 2024</p></div>
+<div class="cards" id="acad"></div>
+</div></section>
+
+<section id="skills" class="alt"><div class="w">
+<h2>Skills</h2>
+<div id="sk"></div>
+</div></section>
+
+<div class="cta" id="contact"><div class="w">
+<h2>Contact</h2>
+<p>Email: <a href="mailto:dzulkiflirayyanrf@gmail.com">dzulkiflirayyanrf@gmail.com</a></p>
+<p>LinkedIn: <a href="https://linkedin.com/in/dzulkifli-rayyan-b00283194">linkedin.com/in/dzulkifli-rayyan-b00283194</a></p>
+<p>Location: Surabaya, Indonesia</p>
+</div></div>
+
+<footer><div class="w"><span>© 2026 Dzulkifli Rayyan Rachman Fisabilillah</span><span>Electrical Engineer</span></div></footer>
+
+<script>
+{
+const jobs=[
+{t:"Electrical Engineer – Lintech Seaside Facility, Lamongan",d:"Sep 2026 – Present",b:["Developed electrical design and installation drawings for the office building.","Performed electrical load calculations and designed the LV power distribution system.","Prepared MDP-to-SDP distribution, Single Line Diagrams (SLD), and floor electrical layouts using GstarCAD.","Selected cable sizes, circuit protection, cable tray, and electrical equipment based on design calculations.","Prepared Material Take-Off (MTO) and material requirements to support project procurement."]},
+{t:"Electrical Engineer – Head Office, Surabaya",d:"Oct 2024 – Aug 2026",b:["Prepared and revised electrical drawings for crane systems based on project requirements.","Revised and updated engineering documents, electrical drawings, and wiring diagrams for overhead crane projects.","Conducted technical reviews and updates of electrical documentation to support project execution.","Collaborated with the engineering team in developing and finalizing electrical designs and project documentation.","Project assignments: PT. POMI, PT. Freeport Indonesia, and PT. BPI (see Project Experiences)."]},
+{t:"Management Trainee (Electrical) – Head Office, Surabaya",d:"Sep 2024 – Oct 2024",b:["Completed training on crane electrical systems and maintenance activities.","Gained hands-on knowledge of electrical panels, motors, control circuits, and safety devices used in crane operations.","Inspection and documentation of crane electrical equipment.","Participated in field supervision and maintenance coordination activities."]}];
+const intern=[{t:"Electrical Technician Intern",d:"Oct 2022 – Feb 2023",b:["Operated and monitored PLC-based automation systems.","Installed and maintained automated lighting and blower systems.","Performed routine inspections, troubleshooting, and preventive maintenance of electrical equipment.","Carried out repairs on electrical installations to improve equipment reliability."]}];
+const proj=[
+{t:"PT. BPI – Electrical Engineer",m:"Batang, Jawa Tengah, Indonesia · Oct 2025 – Jun 2026",b:["Electrical scope for a new 700 m³ LFO storage tank at the 2×1000 MW Batang power plant (client: PT Bhimasena Power Indonesia; consultant: PT ITS Kemitraan).","Supervised installation of LV distribution, lighting and filtration panels, cable trays, power cabling, area lighting, grounding, and lightning protection against approved drawings.","Witnessed the Factory Acceptance Test (FAT) of the distribution panel: 1000 VDC insulation resistance test and functional test of incoming/outgoing MCCBs, MCBs, and metering.","Developed grounding resistance acceptance criteria for the ITP based on IEC standards.","Carried out grounding resistance tests on ground rods, accepted by the consultant and client.","Conducted SAT for LV distribution panels, including insulation resistance and cable continuity tests.","Prepared RFIs (cable pulling, grounding rods) and as-built drawings to close out punch list items.","Coordinated with subcontractors, the panel vendor, the consultant, and the client."]},
+{t:"PT. Freeport Indonesia – Project Engineer",m:"Gresik, Jawa Timur, Indonesia · Mar 2025 – Sep 2025",b:["Led the erection of 10 cranes (9 jib cranes and 1 double girder crane) at the smelter site in compliance with IEC and SNI standards.","Managed a site crew of 15 manpower, including welders, a mechanical supervisor, and electrical technicians.","Prepared and processed ITP, RFI, and Permit to Work (PTW) documents.","Verified installation work against project drawings and specifications.","Reported daily, weekly, and monthly progress to Project Control and the project manager.","Enforced project safety requirements across all site activities."]},
+{t:"PT. POMI – Project Engineer",m:"Probolinggo, Jawa Timur, Indonesia · Oct 2024 – Mar 2025",b:["Led inspection, major maintenance, defect repair, and function testing of 7 electric hoists (1.5–10 ton) in the Unit 8 boiler and turbine area of Paiton Power Plant, under a PO from PT Paiton Energy.","Performed electrical tests: insulation resistance (megger), contactor coil resistance, motor current measurement, and emergency stop and pendant function tests, with acceptance criteria based on IEC standards.","Inspected mechanical components (girder, chain, chain locker, power rail, pendant) and recorded as-found and as-left condition.","Prepared a crane service work report for each unit, approved by the client's maintenance engineer, plus the final report and handover (BAST).","Identified outstanding defects and issued a spare part recommendation list for client follow-up.","Prepared the JSA and led a site team of 2 technicians; planned daily schedules, tools, and materials in line with site safety requirements."]}];
+const acad=[
+{t:"Solar-Powered Street Lighting (PJU) Conversion",b:["Converted 3 street light units from PLN grid supply to standalone solar PV systems, handling the work end-to-end from design to installation.","Installed solar panels, batteries, and charge control for each unit.","Implemented a battery State of Charge (SOC) monitoring system."]},
+{t:"PLC-Based Automated Parking Prototype",b:["Designed and built a PLC-controlled automated parking prototype with a vertical lift platform.","Programmed the sequence: on push-button command, the platform rises from the basement, receives the car at ground level, and lowers it automatically."]},
+{t:"Autonomous Payload Delivery Drone (Final Project)",b:["Built an autonomous drone from the ground up, including flight controller tuning for pitch, roll, and yaw stability.","Developed Python programs for automatic area mapping and automatic waypoint generation from the map.","Programmed altitude and speed control for autonomous flight, with payload drop at designated waypoints."]}];
+const sk=[
+["Electrical Engineering","Electrical Installation Supervision & Verification|Inspection, Testing & SAT (LV Panels)|Single Line Diagram (SLD) Development & Review|Electrical Drafting|Power Distribution Systems|Electrical Panels & Protection Devices|Motor Control Center (MCC)|Crane Electrical Systems|Electrical System Design|Electrical Load Calculation|Voltage Drop Analysis|Power System Analysis|Building Electrical Installation Planning|Solar PV Systems|Electrical Troubleshooting & Maintenance"],
+["Automation & Electronics","PLC Programming (Basic)|Basic Power Electronics (DC-DC Converter, PWM Control)"],
+["Documentation & Compliance","QA/QC Documentation (ITP, RFI, PTW)|IEC & SNI Standards|HSE Compliance"],
+["Software","AutoCAD Electrical|GstarCAD|ETAP|TIA Portal|EcoStruxure Machine Expert|MATLAB|PSIM|Autodesk EAGLE|Python|Visual Studio Code|Arduino IDE|Microsoft Office"],
+["Soft Skills","Teamwork|Communication|Problem Solving|Time Management|Adaptability|Attention to Detail"],
+["Language","Bahasa Indonesia (Native)|English (Intermediate)"]];
+const li=b=>'<ul>'+b.map(x=>'<li>'+x+'</li>').join('')+'</ul>';
+const job=j=>'<div class="job"><div class="when">'+j.d+'</div><div><h3>'+j.t+'</h3>'+li(j.b)+'</div></div>';
+document.getElementById('jobs').innerHTML=jobs.map(job).join('');
+document.getElementById('intern').innerHTML=intern.map(job).join('');
+const card=p=>'<article><h3>'+p.t+'</h3>'+(p.m?'<p class="meta">'+p.m+'</p>':'')+li(p.b)+'</article>';
+document.getElementById('proj').innerHTML=proj.map(card).join('');
+document.getElementById('acad').innerHTML=acad.map(card).join('');
+document.getElementById('sk').innerHTML=sk.map(s=>'<div class="sk"><h3>'+s[0]+'</h3><div class="tags">'+s[1].split('|').map(x=>'<span>'+x+'</span>').join('')+'</div></div>').join('');
+}
+</script>
+</body>
+</html>
