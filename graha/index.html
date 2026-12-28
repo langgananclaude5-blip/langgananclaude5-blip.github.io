@@ -32,6 +32,9 @@ aside h2:first-child{margin-top:0}
 .lg .s{color:var(--mute);font-size:12px}
 #lv{display:flex;flex-wrap:wrap;gap:5px}
 #lv button{border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:5px 9px;border-radius:6px;cursor:pointer;font:inherit;font-size:12.5px}
+#pl{display:flex;flex-wrap:wrap;gap:5px}
+#pl button{border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:5px 9px;border-radius:6px;cursor:pointer;font:inherit;font-size:12.5px}
+#pl button.on{background:var(--acc);border-color:var(--acc);color:#fff}
 #lv button.on{background:var(--acc);border-color:var(--acc);color:#fff}
 .note{color:var(--mute);font-size:12px;margin-top:14px;padding-left:18px}
 .note li{margin-bottom:4px}
@@ -56,12 +59,15 @@ aside h2:first-child{margin-top:0}
  <aside>
   <h2>Show up to level</h2>
   <div id="lv"></div>
+  <h2>CAD floor plan on slab</h2>
+  <div id="pl"></div>
   <h2>Building &amp; electrical riser</h2>
   <div id="legend"></div>
   <ul class="note">
    <li>Model source: GRAHA_3D_ELEC_2SECTION.dxf (Section 1, full model). Floor to floor 4.00 m, EL ±0.00 to +20.00.</li>
    <li>Electrical per Isometric Riser Diagram Rev 8: MDP +1.20, HAGER/JB +1.70, cable ladder W300x150 LT.1 to LT.5, elbow R500 at EL +18.50 to HAGER-5.</li>
    <li>ASUMSI: MDP size 800x400x1800 and HAGER 400x600x150.</li>
+   <li>CAD floor plan on slab: linework from Graha LSF ALL.dxf (DENAH LANTAI / TITIK LAMPU / INSTALASI LAMPU / AIR BERSIH / AIR KOTOR, LT.1-4 + ROOF TOP as LT.5), aligned on the column grid. Text, dimensions and hatches are left out.</li>
    <li>Interior &amp; MEP from Graha LSF ALL.dxf: furniture from DENAH LANTAI 1-4 + ROOF TOP (= LT.5), lamps from DENAH TITIK LAMPU, conduit from DENAH INSTALASI LAMPU, pipes from DENAH INSTALASI AIR BERSIH / AIR KOTOR. Plan positions are aligned on the column grid (A-1 = 0,0).</li>
    <li>ASUMSI: all heights (furniture, sanitary), plafond +3.20 for every floor (RENC. PLAFOND LT.1 shows +3.20, lobby +3.40), conduit +3.30, clean water +3.50, waste water 300 below slab, exit lamp +2.30.</li>
    <li>Core cutaway shows grid 3-5 / B-C (same clip as Section 2), with brick walls and glass see-through so the riser is visible. Nothing is removed: tick or untick layers on the right.</li>
@@ -129,7 +135,7 @@ D.T.forEach(t=>{
  scene.add(sp);labels.push(sp)});
 // state
 let mode='full',xray=false,showLb=true,showMep=true,upTo=6;const vis={};D.O.forEach(k=>vis[k]=true);
-function apply(){
+let apply=function(){
  const top=upTo>=6?100:(upTo*FH-130)*S;pTop.constant=top;
  D.O.forEach(k=>{const m=mats[k];
   m.clippingPlanes=(!isE(k)&&mode==='core')?[pTop,...pCore]:[pTop];
@@ -173,7 +179,32 @@ function pick(){dirty=false;ray.setFromCamera(mp,cam);
  tip.innerHTML=`<b>${u.n||L.n}</b>${u.n?L.n+'<br>':''}<div class="m">${L.s}</div><div class="m">${D.F[u.f]}</div>`;
  tip.style.display='block';const w=view.clientWidth;tip.style.left=Math.min(mx+14,w-310)+'px';tip.style.top=(my+14)+'px'}
 function size(){const w=view.clientWidth,h=view.clientHeight;renderer.setSize(w,h);cam.aspect=w/h;cam.updateProjectionMatrix()}
-addEventListener('resize',size);size();apply();
+// CAD plan underlay (lazy-loaded per sheet)
+const PL=[['off','Off',null],['ars','Architecture',null],['lampu','Lighting points','#d4a000'],['inst','Lighting installation','#ff9800'],['ab','Clean water','#1e88e5'],['ak','Waste water','#8d6e63']];
+let plan='ars';const planGrp=new THREE.Group();scene.add(planGrp);const planCache={};
+const baseCol=dark?0xc9d1d9:0x2b2f36;
+function planMat(c,op){return new THREE.LineBasicMaterial({color:c,transparent:true,opacity:op,depthWrite:false})}
+const planMats=[];
+async function loadPlan(k){
+ planGrp.clear();planMats.length=0;if(k==='off'){apply();return}
+ const hl=PL.find(p=>p[0]===k)[2];
+ for(let f=0;f<5;f++){
+  const key=k+'_'+(f+1);
+  let d=planCache[key];
+  if(!d){try{d=await (await fetch('plan/'+key+'.json')).json();planCache[key]=d}catch(e){continue}}
+  if(plan!==k)return;
+  [['b',baseCol,.55],['h',hl?new THREE.Color(hl).getHex():baseCol,1]].forEach(([n,c,op])=>{
+   const a=d[n];if(!a||!a.length)return;const p=new Float32Array(a.length/4*6);
+   for(let i=0,j=0;i<a.length;i+=4,j+=6){p[j]=(a[i]-CX)*S;p[j+1]=(f*FH+8)*S;p[j+2]=-(a[i+1]-CY)*S;p[j+3]=(a[i+2]-CX)*S;p[j+4]=(f*FH+8)*S;p[j+5]=-(a[i+3]-CY)*S}
+   const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(p,3));
+   const m=planMat(c,op);planMats.push(m);const l=new THREE.LineSegments(g,m);l.renderOrder=2;planGrp.add(l)});
+ }
+ apply();
+}
+const plEl=document.getElementById('pl');
+PL.forEach(([k,n])=>{const b=document.createElement('button');b.textContent=n;b.dataset.k=k;b.onclick=()=>{plan=k;loadPlan(k)};plEl.appendChild(b)});
+const _apply=apply;apply=function(){_apply();planMats.forEach(m=>{m.clippingPlanes=mode==='core'?[pTop,...pCore]:[pTop];m.needsUpdate=true});document.querySelectorAll('#pl button').forEach(b=>b.classList.toggle('on',b.dataset.k===plan))};
+addEventListener('resize',size);size();apply();loadPlan(plan);
 (function loop(){requestAnimationFrame(loop);ctl.update();if(dirty)pick();renderer.render(scene,cam)})();
 </script>
 </body>
